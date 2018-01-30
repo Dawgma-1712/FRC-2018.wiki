@@ -29,6 +29,14 @@ The **Drive Path** VI command is used to start the algorithm. It takes in the sp
 
 In the **Drive Controller**, a loop separate from the main control loop runs at 50Hz. It uses **EncodersGyroToXY** to keep track of the XY location of the robot. The loop also calculates the velocity of the left and right wheels. It sends the robot's `XY location`, `angle`, and `left/right wheel velocities` to the main controller so the algorithm can use them. The loop resets the measured XY Location and gyro angle when autonomous starts. It sets the XY location to one of the 4 preset locations for autonomous that is selected on the Dashboard, and it sets the gyro to 0. 
 
+When running the Pure Pursuit algorithm, the main control loop runs at 50Hz. The **PurePursuit** VI executes the algorithm. It takes in the `path data`, the data about the `state of the robot`, a `reset` signal, and `PIDF gains` for left/right wheel velocity. It outputs a boolean saying when the robot is done the path. 
+
+`Reset` should be true on the first iteration of the *PurePursuit* VI. This is done by testing if the iterations of the Drive Path command == 0. Command iterations is given by the Command and Control framework. 
+When `Reset` is true, the algorithm reinitializes the feedback nodes used in **RateLimiter**, **FindLookaheadPoint**, **FindClosestPoint**, and **CalcLeftRightVelocities**. When `Reset` is true, things about the path that are needed but are not sent given to **Drive Path** command VI are calculated and stored in a feedback node. These are the  
+
+
+
+
 #### Code that Runs Repeatedly
  
 
