@@ -1,10 +1,35 @@
 # Pure Pursuit
-Pure Pursuit is an algorithm for making a robot follow a path
+Pure Pursuit is an algorithm for making a robot follow a path. There is also a Path Drawing application, which is used to create the paths for the robot to follow.
 
 ## Table of Contents
-* [[Purpose of this Guide|#Purpose of this guide]]
+* [Purpose of this Guide](#purpose-of-this-guide)
+* Pure Pursuit
+  * Detailed Walkthrough of Code
+  * List of VIs
+  * Tuning Tips
+* Path Drawer
+  * Description of Path Drawer
+  * List of VIs
+  * Creating Tips
 
 
+## Purpose of this Guide
+The purpose of this guide is to explain Pure Pursuit to YOU, the user, so that you can understand and make this code work on you robot.
+
+## Pure Pursuit
+The pure pursuit algorithm is extremely robust. It doesn't matter if your tuning numbers are a bit off, as long as you have accurate odometry your robot will be able to follow the path.
+
+The bare-bones algorithm takes in the `path`, the `robot's location`, the `velocity` to travel, the `wheelbase` of the robot, and the `lookahead distance`. The robot finds the point on the path that is ahead of it by the `lookahead distance`, the `lookahead point`. It calculates the `curvature` of the arc it needs to travel to get from the `robot's location` to the `lookahead point`. From this `curvature`, the `wheelbase`, and the `target velocity`, it calculates the `target velocity` for the left and right wheels. A `PIDF controller` is used to get the wheels to the `target velocity`. 20ms pass, the robot moves forward a fraction of an inch, a new lookahead point is found, and the algorithm continues until the robot reaches the end of the path.
+
+### Detailed Walkthrough of Code
+The following is a description of the implementation of the algorithm. All VIs are described in more detail in the Description of VIs section. Our code was implemented using LabVIEWs Command and Control Framework, however the underlying algorithm can be used in either framework. 
+
+#### Code that Runs Once
+The **Drive Path** VI command is used to start the algorithm. It takes in the specifications of the path to follow. It sends this data to the **Drive Controller**.
+
+In the **Drive Controller**, a loop separate from the main control loop runs at 50Hz. It uses **EncodersGyroToXY** to keep track of the XY location of the robot. The loop also calculates the velocity of the left and right wheels. It sends the robot's `XY location`, `angle`, and `left/right wheel velocities` to the main controller so the algorithm can use them. The loop resets the measured XY Location and gyro angle when autonomous starts. It sets the XY location to one of the 4 preset locations for autonomous that is selected on the Dashboard, and it sets the gyro to 0. 
+
+#### Code that Runs Repeatedly
+ 
 
 
-#Purpose of this guide
