@@ -31,9 +31,11 @@ In the **Drive Controller**, a loop separate from the main control loop runs at 
 
 When running the Pure Pursuit algorithm, the main control loop runs at 50Hz. The **PurePursuit** VI executes the algorithm. It takes in the `path data`, the data about the `state of the robot`, a `reset` signal, and `PIDF gains` for left/right wheel velocity. It outputs a boolean saying when the robot is done the path. 
 
-`Reset` should be true on the first iteration of the *PurePursuit* VI. This is done by testing if the iterations of the Drive Path command == 0. Command iterations is given by the Command and Control framework. 
-When `Reset` is true, the algorithm reinitializes the feedback nodes used in **RateLimiter**, **FindLookaheadPoint**, **FindClosestPoint**, and **CalcLeftRightVelocities**. When `Reset` is true, things about the path that are needed but are not sent given to **Drive Path** command VI are calculated and stored in a feedback node. These are the  
+`Reset` should be true on the first iteration of the **PurePursuit** VI. This is done by testing if the iterations of the Drive Path command == 0. Command iterations is given by the Command and Control framework. 
+When `Reset` is true, the algorithm reinitializes the feedback nodes used in **RateLimiter**, **FindLookaheadPoint**, **FindClosestPoint**, and **CalcLeftRightVelocities**. When `Reset` is true, things about the path that are needed but are not given to **Drive Path** command VI are calculated and stored in a feedback node. Currently, what is calculated is the target velocity for each point along the path. This target velocity is lower when the path has a high curvature.
 
+By taking in lumps three points in the path and feeding them to **CalcCircleWithThreePoints** it finds the curvature of the path at each point. This is multiplied by a constant to get the target velocity at each point. These target velocities are fed into **CalcMaxVelAtPoints**, along with the maximum velocity and acceleration. 
+**CalcMaxVelAtPoints** works backwards and adjusts the velocity at each point so they obey the max acceleration and velocity limits. It does not traverse the path forward, as limiting acceleration in this direction is handled by a **RateLimiter** on target velocity.
 
 
 
