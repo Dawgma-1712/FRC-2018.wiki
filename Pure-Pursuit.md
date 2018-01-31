@@ -24,7 +24,6 @@ The bare-bones algorithm takes in the `path`, the `robot's location`, the `veloc
 ### Detailed Walkthrough of Code
 The following is a description of the implementation of the algorithm. All VIs are described in more detail in the Description of VIs section. Our code was implemented using LabVIEWs Command and Control Framework, however the underlying algorithm can be used in either framework. 
 
-#### Code that Runs Once
 The **Drive Path** VI command is used to start the algorithm. It takes in the specifications of the path to follow. It sends this data to the **Drive Controller**.
 
 In the **Drive Controller**, a loop separate from the main control loop runs at 50Hz. It uses **EncodersGyroToXY** to keep track of the XY location of the robot. The loop also calculates the velocity of the left and right wheels. It sends the robot's `XY location`, `angle`, and `left/right wheel velocities` to the main controller so the algorithm can use them. The loop resets the measured XY Location and gyro angle when autonomous starts. It sets the XY location to one of the 4 preset locations for autonomous that is selected on the Dashboard, and it sets the gyro to 0. 
@@ -32,14 +31,27 @@ In the **Drive Controller**, a loop separate from the main control loop runs at 
 When running the Pure Pursuit algorithm, the main control loop runs at 50Hz. The **PurePursuit** VI executes the algorithm. It takes in the `path data`, the data about the `state of the robot`, a `reset` signal, and `PIDF gains` for left/right wheel velocity. It outputs a boolean saying when the robot is done the path. 
 
 `Reset` should be true on the first iteration of the **PurePursuit** VI. This is done by testing if the iterations of the Drive Path command == 0. Command iterations is given by the Command and Control framework. 
-When `Reset` is true, the algorithm reinitializes the feedback nodes used in **RateLimiter**, **FindLookaheadPoint**, **FindClosestPoint**, and **CalcLeftRightVelocities**. When `Reset` is true, things about the path that are needed but are not given to **Drive Path** command VI are calculated and stored in a feedback node. Currently, what is calculated is the target velocity for each point along the path. This target velocity is lower when the path has a high curvature.
+When `Reset` is true, the algorithm reinitializes the feedback nodes used in **RateLimiter**, **FindLookaheadPoint**, **FindClosestPoint**, and **CalcLeftRightVelocities**. When `Reset` is true, things about the path that are needed but are not given to **Drive Path** command VI are calculated and stored in a feedback node. Currently, what is calculated is the target velocity for each point along the path and the distance is point is from the end along the path. The target velocity is lower when the path has a high curvature.
 
-By taking in lumps three points in the path and feeding them to **CalcCircleWithThreePoints** it finds the curvature of the path at each point. This is multiplied by a constant to get the target velocity at each point. These target velocities are fed into **CalcMaxVelAtPoints**, along with the maximum velocity and acceleration. 
+**CalcDistanceFromEnd** goes throught he path to measure how far each point is from the end of the path, measured along the path.
+
+Then, by taking in lumps three points on the path and feeding them to **CalcCircleWithThreePoints**, the code in **PurePursuit** finds the curvature of the path at each point. This is multiplied by a constant to get the target velocity at each point. These target velocities are fed into **CalcMaxVelAtPoints**, along with the maximum velocity and acceleration. 
+
 **CalcMaxVelAtPoints** works backwards and adjusts the velocity at each point so they obey the max acceleration and velocity limits. It does not traverse the path forward, as limiting acceleration in this direction is handled by a **RateLimiter** on target velocity.
 
+Now everything is ready for the algorithm to begin. **FindClosestPoint** finds the closest point to the robot. It uses the index of this point to find the robot's `distance to end` and the `target velocity`. 
+
+**FindLookaheadPoint** finds the lookahead point. It takes in the `path`, `lookahead distance`, `robot location`, and the average `point spacing`. (Note: point spacing may be deprecated).
+
+**CalcCurvature** takes in the `lookahead point` and `robot location`. It calculates the curvature of the arc the robot needs to travel to get to the lookahead point.
+
+`Target velocity` and `curvature` from above along with the robot `track width` are fed into a formula node which calculates the `target left/right wheel velocities`. 
+
+The `target left/right wheel velocities` along with `PIDF gains` and the `current left/right wheel velocities` are fed into the **CalcPowerPurePursuit**s. These VIs runs a PIDF controller, including FeedForward on acceleration, to calculate the power to send to the left/right motors. The target acceleration for the FeedForward Acceleration is calculated in real time by the rate of change of target velocity.
+
+The left/right motor powers are then outputted to the left/right motors.
 
 
-#### Code that Runs Repeatedly
  
 
 
