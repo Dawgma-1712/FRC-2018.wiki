@@ -6,8 +6,8 @@ Pure Pursuit is an algorithm for making a robot follow a path. There is also a P
 * [Pure Pursuit](#pure-pursuit)
   * [Detailed Walkthrough of Code](#detailed-walkthrough-of-code)
   * [List of VIs](#list-of-vis)
-  * [Tuning Tips](tuning-tips)
-    * Tuning the PIDF controller
+  * [Tuning Tips](#tuning-tips)
+    * [Tuning the PIDF controller](#tuning-the-pidf-controller)
     * Other Numbers you Need to Mess With
 * Path Drawer
   * Description of Path Drawer
