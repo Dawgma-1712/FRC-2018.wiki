@@ -65,7 +65,7 @@ The left/right velocities are controlled by a PIDF controller. This requires tun
 * Fv: Feedforward on velocity constant
 * Fa: Feedforward on acceleration constant
 
-Luckily, it seems that the pure pursuit algorithm is really robust, so it doesn't matter if your gains are not tuned _perfectly_.
+Luckily, the pure pursuit algorithm is robust, so it doesn't matter if your gains are not tuned _perfectly_.
 
 Follow this tuning process to tune your PIDF loop:
 * Have a graph of target velocity vs measured velocity (should be on front panel of **PurePursuit**).
