@@ -3,10 +3,12 @@ Pure Pursuit is an algorithm for making a robot follow a path. There is also a P
 
 ## Table of Contents
 * [Purpose of this Guide](#purpose-of-this-guide)
-* Pure Pursuit
-  * Detailed Walkthrough of Code
-  * List of VIs
-  * Tuning Tips
+* [Pure Pursuit](#pure-pursuit)
+  * [Detailed Walkthrough of Code](#detailed-walkthrough-of-code)
+  * [List of VIs](#list-of-vis)
+  * [Tuning Tips](tuning-tips)
+    * Tuning the PIDF controller
+    * Other Numbers you Need to Mess With
 * Path Drawer
   * Description of Path Drawer
   * List of VIs
@@ -50,6 +52,29 @@ Now everything is ready for the algorithm to begin. **FindClosestPoint** finds t
 The `target left/right wheel velocities` along with `PIDF gains` and the `current left/right wheel velocities` are fed into the **CalcPowerPurePursuit**s. These VIs runs a PIDF controller, including FeedForward on acceleration, to calculate the power to send to the left/right motors. The target acceleration for the FeedForward Acceleration is calculated in real time by the rate of change of target velocity.
 
 The left/right motor powers are then outputted to the left/right motors.
+
+### List Of VIs
+
+### Tuning Tips
+
+#### Tuning the PIDF Controller
+The left/right velocities are controlled by a PIDF controller. This requires tuning 5 numbers:
+* Kp: Proportional constant
+* Ki: Integral constant
+* Kd: derivative constant
+* Fv: Feedforward on velocity constant
+* Fa: Feedforward on acceleration constant
+
+Luckily, it seems that the pure pursuit algorithm is really robust, so it doesn't matter if your gains are not tuned __perfectly__.
+
+Follow this tuning process to tune your PIDF loop:
+* Have a graph of target velocity vs measured velocity (should be on front panel of **PurePursuit**).
+* Create a straight path (as long as possible) for your robot to travel. Set target velocity to something near normal operating range, say 80 in/s.
+* Set Kp, Ki, Kd, Fa to 0. Guess a reasonable initial value for Fv: (0.007).
+* Run the path. If the measured velocity does not match the target velocity when the robot is not accelerating, adjust Kv until it does.
+* Next, pick a reasonable initial value for Fa (0.001). Adjust it until the measured and target velocities match closely when the robot is accelerating.
+* Make Kp 0.002. Increase it as much as you want, but the more you do the jerkier it gets.  
+
 
 
  
