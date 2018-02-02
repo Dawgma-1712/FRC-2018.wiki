@@ -82,19 +82,29 @@ The Path Drawer is a program that runs on the computer. It is used to develop pa
 This section will walk through all the features of the Path Drawer so you can use it to draw paths. The Path Drawer has an image where paths are draw, and a tab control with two tabs: *Draw* and **Load/Save**
 
 #### Setting Up
-* Enter your robot's width and length, including bumpers. 
-* Input how far the center of rotation is from the back of the robot.
-* Set point spacing to 6. 
+In the **Draw** tab:
+* Enter your robot's width and length, including bumpers, into the **Width** and **Length** controls 
+* Input how far the center of rotation is from the back of the robot into **CenterOfRotYOffset**
+* Set **PointSpacing** to 6. 
 
 #### Making a Path
+In the **Draw** tab:
 * Make sure the **polyline** tool is selected (to the left of the image).
 * To start drawing a path, click on the image. Click wherever you want to place a node, and double click to finish drawing.
 * You can drag nodes by clicking on them and dragging. Or you can numerically adjust them by editing the values in the horizontal **Points** array. 
 * If you accidentally start drawing a new path, or at any time you want to go back to the previous path, press **Z**
 * Hover the mouse over a node and press **Backspace** to remove a node
 * Press **I** to add a node at the end of the path. To insert one in the middle of the path, right click on an element int the **Points** array and do **Data Operations->Insert Element**
-* 
+* Adjust the smoothness slider to make the path more or less smooth. (Tip: Round out corners by adding extra points, so the corner consists of two angles instead of one).
+* Click on **StartingPositionPreset** to choose the starting position. This needs to be re-clicked if you change **Width** or **CenterOfRotYOffset**. Chose "No Preset" if the path doesn't start at the alliance station wall. 
 
+#### Loading/Saving Paths
+In the **Save/Load** tab:
+* Click **SaveToLocal** to save your path as a text file on the computer. Enter the name of your file. Do not include the file extension. 
+* To export a file, select the file in the **LocalFiles** box. Make sure you are connected to the robot. Click **ExportToRobot**. Note that this saves the file on the computer, not your current path. Make sure to save the path to local before selecting and uploading it to the robot. A command window will pop up. If it asks you if you want to connect, enter "yes". The window labeled **Standard Error** will show the response of the command running. If it shows a huge block of text you probably want to click **Delete known_hosts** to delete the known_hosts file on your computer, then try exporting the file to the robot again.
+* To load a path, select the file in the box and click **LoadFromLocal**. This will remove your current path.
+* To get all the path files currently on the roboRIO onto your computer, click **LoadAllFromRobot**. They will go into the _TempPaths_ folder. You have to manually copy them into the _Paths_ folder if you want to load, edit, and reupload them. Or if you know the files on the robot match the ones in the _Paths_ folder, you don't need to get the files from the roboRIO.
+* Click **ExportAllToRobot** to upload all the files in the _Paths_ folder to the robot. 
 
 
 
