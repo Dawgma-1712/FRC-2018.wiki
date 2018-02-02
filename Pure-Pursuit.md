@@ -79,6 +79,22 @@ Follow this tuning process to tune your PIDF loop:
 The Path Drawer is a program that runs on the computer. It is used to develop paths for the robot to traverese during auto.
 
 ### How To Use
+This section will walk through all the features of the Path Drawer so you can use it to draw paths. The Path Drawer has an image where paths are draw, and a tab control with two tabs: *Draw* and **Load/Save**
+
+#### Setting Up
+* Enter your robot's width and length, including bumpers. 
+* Input how far the center of rotation is from the back of the robot.
+* Set point spacing to 6. 
+
+#### Making a Path
+* Make sure the **polyline** tool is selected (to the left of the image).
+* To start drawing a path, click on the image. Click wherever you want to place a node, and double click to finish drawing.
+* You can drag nodes by clicking on them and dragging. Or you can numerically adjust them by editing the values in the horizontal **Points** array. 
+* If you accidentally start drawing a new path, or at any time you want to go back to the previous path, press **Z**
+* Hover the mouse over a node and press **Backspace** to remove a node
+* Press **I** to add a node at the end of the path. To insert one in the middle of the path, right click on an element int the **Points** array and do **Data Operations->Insert Element**
+* 
+
 
 
 
