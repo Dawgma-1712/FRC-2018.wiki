@@ -10,7 +10,7 @@ Pure Pursuit is an algorithm for making a robot follow a path. There is also a P
     * [Tuning the PIDF controller](#tuning-the-pidf-controller)
     * Other Numbers you Need to Mess With
 * [Path Drawer](#path-drawer)
-  * [Features](#features)
+  * [How To Use](#how-to-use)
   * List of VIs
   * Creating Tips
 
@@ -78,7 +78,9 @@ Follow this tuning process to tune your PIDF loop:
 ## Path Drawer
 The Path Drawer is a program that runs on the computer. It is used to develop paths for the robot to traverese during auto.
 
-### Features
+### How To Use
+
+
 
 
 
