@@ -92,6 +92,9 @@ This is a list of _all_ important, changeable numbers in the Pure Pursuit code. 
 * Inch/px ratio - Path Drawer BD - How many inches of real world a pixel of the picture drawn on represents. With our picture, this is equal to 0.92969870875.
 * Not that these really matter, but you can delete a node in the Path Drawer when your mouse is within **10px** of it, and pressing "I" inserts adds a new node to the end of your path at **(300, 200)**.  
 * PIDF gains - Drive Controller FP - See [Tuning the PIDF controller](#tuning-the-pidf-controller)
+* Trackwidth - Drive Controller FP - The distance between the two sets of wheels on your robot. When it is larger, the robot turns more vigorously. Normally a number a bit bigger than your robot's physical trackwidth works for me, because of turning scrub, but you can determine this number experimentally be spinning the robot in place and using the equation Δtheta = (ΔLeft - ΔRight)/Trackwidth.
+* 
+
 
 
 
