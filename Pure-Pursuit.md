@@ -8,7 +8,7 @@ Pure Pursuit is an algorithm for making a robot follow a path. There is also a P
   * [List of VIs](#list-of-vis)
   * [Tuning Tips](#tuning-tips)
     * [Tuning the PIDF controller](#tuning-the-pidf-controller)
-    * Other Numbers you Need to Mess With
+    * [Other Numbers you Need to Mess With](#other-numbers-you-need-to-mess-with)
 * [Path Drawer](#path-drawer)
   * [How To Use](#how-to-use)
   * List of VIs
@@ -74,6 +74,28 @@ Follow this tuning process to tune your PIDF loop:
 * Run the path. If the measured velocity does not match the target velocity when the robot is not accelerating, adjust Kv until it does.
 * Next, pick a reasonable initial value for Fa (0.001). Adjust it until the measured and target velocities match closely when the robot is accelerating.
 * Make Kp 0.002. Increase it as much as you want, but the more you do the jerkier it gets.  
+
+#### Other Numbers you Need to Mess With
+This is a list of _all_ important, changeable numbers in the Pure Pursuit code. The format is as follows:
+
+`Name - Location - Description`
+
+* RobotWidth - Path Drawer FP, Constants Global Variable - The width of the robot, including bumpers. If RobotWidth changes, all the paths need to be redrawn because it affects where the center of rotation starts.
+* RobotLength - Path Drawer FP, Constants Global Variable- The length of the robot, including bumpers. If RobotLength changes, all the paths need to be redrawn because it affects where the center of rotation starts.
+* CenterOfRotYOffset - Path Drawer FP, Constants Global Variable - The distance from the back of the robot to the center of rotation. Determine experimentally. If it changes, all the paths need to be redrawn because it affects where the center of rotation starts.
+* LookaheadDistance - Path Drawer FP - How far ahead on the path the robot is trying to get to. This is changed on a path to path basis. When smaller, robot will follow sharp turns more accurately but will oscillate more. When large, the opposite is true. Average range should be 11-30 depending on curvature of path. 
+* PointSpacing - Path Drawer FP - How far apart the points in the path are. After the path is smoothed, this becomes a rougher estimate. 6 inches is good, and should not need to be changed
+* MaxVel - Path Drawer FP - The maximum velocity the robot will go. Note, individual wheel velocities can be greater when going around turns. 
+* MaxAccel - Path Drawer FP - The maximum acceleration the robot will do. 
+* Roundedness - Path Drawer FP - Determines how smooth the path will be. Obviously, path smoothness also depends on where you put the nodes. 
+* **StartingPositions** - Path Drawer BD ("Starting Position Preset": Value Change case), Drive Controller BD (middle loop) - This is a big one. This is an array of the coordinates of the edge of the robot's bumpers for the 4 starting positions. For positions 1 and 3, the center of rotation is below the coordinate, for 2 and 4 it is above it. The pixel measurements stored on the Path Drawer BD are converted into inches by subtracting pos 4's coordinates, and multiplying by the inch/px ratio. The new numbers are what goes in the Drive Controller, so the robot knows where it is starting. Pos 4's starting coords are also in the bottom left of the main loop. It'd be nice if there was a central location that changes to would reflect in both locations, but I don't know how.
+* Inch/px ratio - Path Drawer BD - How many inches of real world a pixel of the picture drawn on represents. With our picture, this is equal to 0.92969870875.
+* Not that these really matter, but you can delete a node in the Path Drawer when your mouse is within **10px** of it, and pressing "I" inserts adds a new node to the end of your path at **(300, 200)**.  
+* PIDF gains - Drive Controller FP - See [Tuning the PIDF controller](#tuning-the-pidf-controller)
+
+
+
+
 
 ## Path Drawer
 The Path Drawer is a program that runs on the computer. It is used to develop paths for the robot to traverese during auto.
