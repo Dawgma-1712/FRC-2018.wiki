@@ -93,12 +93,11 @@ This is a list of _all_ important, changeable numbers in the Pure Pursuit code. 
 * Not that these really matter, but you can delete a node in the Path Drawer when your mouse is within **10px** of it, and pressing "I" inserts adds a new node to the end of your path at **(300, 200)**.  
 * PIDF gains - Drive Controller FP - See [Tuning the PIDF controller](#tuning-the-pidf-controller)
 * Trackwidth - Drive Controller FP - The distance between the two sets of wheels on your robot. When it is larger, the robot turns more vigorously. Normally a number a bit bigger than your robot's physical trackwidth works for me, because of turning scrub, but you can determine this number experimentally be spinning the robot in place and using the equation Δtheta = (ΔLeft - ΔRight)/Trackwidth.
-* 
-
-
-
-
-
+* Speed/Curve - PurePursuit FP - The conversion from curvature of a point on the path to the maximum velocity of the robot at this point. The robot will obey the smallest of this speed or the maximum velocity set in the Path Drawer. Good values are 1.5 - 3. 
+* DistanceSlowAtEnd - CalculateVelAtPoints FP - The distance the robot will travel at a slower speed at the end of the path. The robot does this to prevent any overshoot from momentum.
+* SlowSpeed - CalculateVelAtPoints FP - The speed to go at the end of the path. 
+* 0.5, 1000 - The velocity and time, respectively, that if the robot is going slower then the velocity for the time it will end the path. This is in case the robot gets stuck against something at the end. Currently not used. 
+* 10 - LookAheadPoint BD - The range (units: points in path) in front of the current lookahead point the robot looks for the next point
 
 ## Path Drawer
 The Path Drawer is a program that runs on the computer. It is used to develop paths for the robot to traverese during auto.
