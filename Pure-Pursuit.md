@@ -80,10 +80,10 @@ This is a list of _all_ important, changeable numbers in the Pure Pursuit code. 
 
 `Name - Location - Description`
 
-* RobotWidth - Path Drawer FP, Constants Global Variable - The width of the robot, including bumpers. If RobotWidth changes, all the paths need to be redrawn because it affects where the center of rotation starts.
-* RobotLength - Path Drawer FP, Constants Global Variable- The length of the robot, including bumpers. If RobotLength changes, all the paths need to be redrawn because it affects where the center of rotation starts.
-* CenterOfRotYOffset - Path Drawer FP, Constants Global Variable - The distance from the back of the robot to the center of rotation. Determine experimentally. If it changes, all the paths need to be redrawn because it affects where the center of rotation starts.
-* LookaheadDistance - Path Drawer FP - How far ahead on the path the robot is trying to get to. This is changed on a path to path basis. When smaller, robot will follow sharp turns more accurately but will oscillate more. When large, the opposite is true. Average range should be 11-30 depending on curvature of path. 
+* Width - Path Drawer FP, Constants Global Variable - The width of the robot, including bumpers. If RobotWidth changes, all the paths need to be redrawn because it affects where the center of rotation starts.
+* Length - Path Drawer FP, Constants Global Variable- The length of the robot, including bumpers. If RobotLength changes, all the paths need to be redrawn because it affects where the center of rotation starts.
+* CenterRotOffset - Path Drawer FP, Constants Global Variable - The distance from the back of the robot to the center of rotation. Determine experimentally. If it changes, all the paths need to be redrawn because it affects where the center of rotation starts.
+* Lookahead - Path Drawer FP - How far ahead on the path the robot is trying to get to. This is changed on a path to path basis. When smaller, robot will follow sharp turns more accurately but will oscillate more. When large, the opposite is true. Average range should be 11-30 depending on curvature of path. 
 * PointSpacing - Path Drawer FP - How far apart the points in the path are. After the path is smoothed, this becomes a rougher estimate. 6 inches is good, and should not need to be changed
 * MaxVel - Path Drawer FP - The maximum velocity the robot will go. Note, individual wheel velocities can be greater when going around turns. 
 * MaxAccel - Path Drawer FP - The maximum acceleration the robot will do. 
